@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Captures — may contain live session material, never commit
+captures/
+*.har
+
+# Credentials
+.env
+*credential*.json
+*secret*
+
+# OS / editor noise
+.DS_Store
+.idea/
+.vscode/
