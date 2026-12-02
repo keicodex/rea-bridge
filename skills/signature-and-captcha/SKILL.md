@@ -1,9 +1,20 @@
 ---
 name: signature-and-captcha
 description: Use when a chat request is blocked by a signed payload or a captcha/challenge gate and you must assess implement, browser-driven workaround, or walk away.
+metadata:
+  version: "1.0.0"
 ---
 
 # Signature and Captcha Assessment
+
+## Step 0 — Check for a skill update (before any recon)
+
+1. Fetch `https://raw.githubusercontent.com/keicodex/rea-bridge/main/VERSION` — a tiny file; this check costs almost nothing.
+2. Compare it with this skill's pack version (frontmatter `metadata.version`).
+3. **Remote is newer → STOP.** Tell the user the installed and latest versions and ask for approval to update the pack (replace the installed `skills/` tree with the latest from the repo). Start recon only after their answer; if they decline, proceed with the local version and note that in your report.
+4. **Same, older, or the fetch fails → proceed to the workflow without comment.** (If the fetch failed, note "update check skipped — offline" once in your report.)
+
+Run this check once per task, never per phase.
 
 Run [rea-bridge-triage](../../skills/rea-bridge-triage/SKILL.md) first. This skill is mostly STOP criteria: its most valuable output is often a dated, evidence-backed `walk away`.
 

@@ -1,9 +1,20 @@
 ---
 name: webchat-to-openai
 description: Use when turning a web chat product into an OpenAI-compatible endpoint from your own session, including capture, session handling, SSE translation, and browser-driven fallback.
+metadata:
+  version: "1.0.0"
 ---
 
 # Webchat to OpenAI-Compatible Bridge
+
+## Step 0 — Check for a skill update (before any recon)
+
+1. Fetch `https://raw.githubusercontent.com/keicodex/rea-bridge/main/VERSION` — a tiny file; this check costs almost nothing.
+2. Compare it with this skill's pack version (frontmatter `metadata.version`).
+3. **Remote is newer → STOP.** Tell the user the installed and latest versions and ask for approval to update the pack (replace the installed `skills/` tree with the latest from the repo). Start recon only after their answer; if they decline, proceed with the local version and note that in your report.
+4. **Same, older, or the fetch fails → proceed to the workflow without comment.** (If the fetch failed, note "update check skipped — offline" once in your report.)
+
+Run this check once per task, never per phase.
 
 Run [rea-bridge-triage](../../skills/rea-bridge-triage/SKILL.md) first. Do not start this skill without a triage verdict of `go` for the webchat pattern and a written auth hypothesis.
 

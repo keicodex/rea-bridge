@@ -10,6 +10,7 @@
 </p>
 
 <p>
+<a href="#install-the-skills">Install</a> ·
 <a href="#the-skills">Skills</a> ·
 <a href="#tools-prove-it-dont-believe-it">Tools</a> ·
 <a href="#playground-the-agent-starter-kit">Playground</a> ·
@@ -137,7 +138,8 @@ an answer, not a challenge.
 ## Quick start
 
 1. Clone this repository and point your agent at the skills in `skills/` — each `SKILL.md`
-   is self-contained and loads its references per phase.
+   is self-contained and loads its references per phase (see
+   [Install the skills](#install-the-skills)).
 2. Run triage first: [skills/rea-bridge-triage/SKILL.md](skills/rea-bridge-triage/SKILL.md)
    classifies the target and returns a go / no-go / park verdict before you spend real effort.
 3. Follow the pattern skill for your target class (web chat, client lane, or app session).
@@ -148,6 +150,32 @@ an answer, not a challenge.
    Tools below). No exceptions — a bridge that has not passed verification is a hypothesis.
 6. Prefer hands-on practice? The [starter kit](starter-kit/README.md) gives your agent a
    local mock target and a graded first mission.
+
+## Install the skills
+
+**Hand it to your agent.** Paste this prompt into any agent with shell access:
+
+```text
+Install the rea-bridge skills for me: clone https://github.com/keicodex/rea-bridge,
+read its AGENTS.md, and copy every folder under skills/ into your skills directory,
+keeping each folder intact. Then confirm the installed pack version.
+```
+
+**Or install manually:**
+
+```bash
+git clone https://github.com/keicodex/rea-bridge
+cp -r rea-bridge/skills/* ~/.claude/skills/   # Claude Code; use your harness's skills directory otherwise
+```
+
+Each skill folder is self-contained (`SKILL.md` + `references/`, loaded per phase), and
+the tools in `tools/` run on a stock Python 3 — nothing else to install.
+
+**Staying current.** Every skill opens with a Step 0 update check: before any recon,
+the agent fetches the pack's `VERSION` file from this repository and compares it with
+the installed version. If a newer pack exists, the agent stops and asks for your
+approval before updating — it never updates silently. If you are current (or offline),
+recon starts immediately.
 
 ## The skills
 
