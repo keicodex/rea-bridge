@@ -3,6 +3,8 @@
 <img src="assets/banner.webp" alt="rea-bridge — Reverse-engineer any service into an OpenAI-compatible API" width="100%"/>
 
 <p>
+<a href="https://github.com/keicodex/rea-bridge/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/keicodex/rea-bridge?style=flat"/></a>
+<img alt="Version: 1.0.0" src="https://img.shields.io/badge/version-1.0.0-violet"/>
 <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"/>
 <img alt="Python: stdlib only" src="https://img.shields.io/badge/python-3.x%20%C2%B7%20stdlib%20only-brightgreen"/>
 <img alt="Agent skills: 6" src="https://img.shields.io/badge/agent%20skills-6-purple"/>
