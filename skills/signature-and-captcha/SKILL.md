@@ -2,7 +2,7 @@
 name: signature-and-captcha
 description: Use when a chat request is blocked by a signed payload or a captcha/challenge gate and you must assess implement, browser-driven workaround, or walk away.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Signature and Captcha Assessment

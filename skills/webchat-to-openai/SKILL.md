@@ -2,7 +2,7 @@
 name: webchat-to-openai
 description: Use when turning a web chat product into an OpenAI-compatible endpoint from your own session, including capture, session handling, SSE translation, and browser-driven fallback.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Webchat to OpenAI-Compatible Bridge

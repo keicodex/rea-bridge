@@ -2,7 +2,7 @@
 name: app-session-bridge
 description: Use when a service's accounts are born inside a mobile app and the only legitimate bridge input is a captured session from your own app install.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # app-session-bridge

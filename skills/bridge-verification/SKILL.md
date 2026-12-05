@@ -2,7 +2,7 @@
 name: bridge-verification
 description: Use when a bridge claims to serve one or more models, before calling it done or releasing it — prove served-model identity with nonce probes and replay checks, because an HTTP 200 proves nothing.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # bridge-verification

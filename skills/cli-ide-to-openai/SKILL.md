@@ -2,7 +2,7 @@
 name: cli-ide-to-openai
 description: Use when a desktop CLI/IDE code-assistant client talks to its own API lane and you need to derive an OpenAI-compatible bridge from that client lane.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # cli-ide-to-openai

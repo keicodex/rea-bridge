@@ -1,0 +1,50 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.1.0] - 2026-12-05
+
+### Added
+
+- Five new [INTEL.md](INTEL.md) entries from December field work, generalized by
+  target class: attestation proofs that are never verified server-side, daily
+  free-credit grants budgeted as a shared per-egress window, revocation sweeps
+  keyed to the signup mail domain, upstream credit metering that diverges
+  sharply from bridge-visible token counts, and a client agent-mode toggle that
+  is a stub over a chat API with no tool-calling surface.
+- Six new dead-end records (`de-017`–`de-022`) and three new masking-case
+  records (`mc-007`–`mc-009`) in the field datasets, in the existing schema.
+- A multi-account variant of the bridge skeleton
+  (`templates/bridge-skeleton/multi_account.py`): one standard-library process
+  serving many account slots — one port and one credential file per slot — for
+  pools that outgrow the one-process-per-account shape.
+- A Roadmap section in the README.
+
+### Changed
+
+- README dataset counts updated to the grown datasets (22 dead ends,
+  9 masking cases, 31 incidents).
+
+## [1.0.0] - 2026-12-02
+
+### Added
+
+- Initial release: six agent skills (`rea-bridge-triage`, `webchat-to-openai`,
+  `cli-ide-to-openai`, `app-session-bridge`, `signature-and-captcha`,
+  `bridge-verification`), each self-contained with per-phase references and a
+  Step 0 pack-version update check.
+- Executable tools on stock Python 3: `tools/verify_bridge.py` (the
+  anti-masking verification battery) and `tools/masking_simulator.py` (a
+  practice server that deliberately lies about its model, in honest, masking,
+  and slugswap modes).
+- Field datasets seeded from verified incidents: 16 dead ends and 6 masking
+  cases, one JSON object per line.
+- [INTEL.md](INTEL.md), a dated living log of upstream-behavior changes that
+  break bridges, seeded with three entries.
+- A generic single-file bridge skeleton in `templates/bridge-skeleton/`
+  (standard library only, three marked adapt points, bring-your-own-key).
+- An agent starter kit (`starter-kit/`) with local mock targets and four
+  graded missions, each passed or failed by the verifier.

@@ -2,7 +2,7 @@
 name: rea-bridge-triage
 description: Use when starting work on a new target service, before building any bridge — classify its surfaces and auth, estimate quota and value, and return a GO / NO-GO / PARK verdict within a 30-minute recon budget.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # rea-bridge-triage
