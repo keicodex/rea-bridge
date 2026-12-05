@@ -71,6 +71,33 @@ perfectly OpenAI-shaped upstream.
 Static differences do not need code: extra upstream headers go in `UPSTREAM_HEADERS`, and
 upstream authentication goes in `UPSTREAM_API_KEY`.
 
+## Multi-account variant
+
+When one account becomes a *pool* of accounts against the same upstream class,
+one process per account stops scaling: dozens of single-account bridges idle at
+gigabytes of interpreter overhead. [`multi_account.py`](multi_account.py) is the
+same skeleton consolidated — one standard-library process binding one port per
+slot, each slot with its own upstream credential and its own bridge key, so the
+router in front sees exactly the failure units it saw before.
+
+- Slots are declared in a JSON file (see
+  [`slots.example.json`](slots.example.json)): name, port, bridge key,
+  upstream base URL, and either a static upstream key or a `credential_file`.
+- A slot's `credential_file` is **re-read on every request**, so rotating a
+  pooled account's credential is a file swap with no restart — the property
+  that makes re-minting a drained pool cheap.
+- The three adapt points are shared by all slots: a pool is one upstream
+  class, so its shape translation is one translation. An account whose
+  upstream genuinely differs in shape does not belong in the pool — give it
+  its own `bridge.py` instance.
+
+```bash
+SLOTS_FILE=slots.json python3 multi_account.py
+```
+
+Verify **each slot** with the verifier, exactly as below — a pool is not done
+until every slot passes.
+
 ## The mandatory final step: verify
 
 A bridge is not done when it returns 200. It is done when the verifier passes against it:

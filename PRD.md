@@ -126,7 +126,7 @@ rea-bridge/
 │   ├── verify_bridge.py     # harness uji anti-masking untuk endpoint mana pun (§13.1)
 │   └── masking_simulator.py # server latihan yang SENGAJA berbohong soal modelnya (§13.1)
 ├── templates/
-│   └── bridge-skeleton/ # FastAPI satu file, BYOK, tanpa target spesifik
+│   └── bridge-skeleton/ # stdlib satu file, BYOK, tanpa target spesifik (+ varian multi-akun sejak 1.1.0)
 └── starter-kit/         # playground agent — lihat §14
     ├── AGENTS.md            # konfigurasi agent siap pakai (mengacu skills pack)
     ├── README.md            # mulai dalam 5 menit
@@ -211,7 +211,7 @@ Di bawah target adopsi 30 hari → evaluasi ulang sudut promosi (§10) sebelum m
 1. ~~**Nama repo**~~ — **SELESAI: `keicodex/rea-bridge`** (Kei, 2026-12-02).
 2. **Lisensi:** REA berlisensi MIT, jadi jalur bersihnya rea-bridge ikut **MIT + atribusi** ke morluto/rea di NOTICE & README (§15) — keputusan akhir tetap Kei.
 3. **Bahasa dokumen:** Inggris penuh (usulan, demi audiens global) vs dwibahasa.
-4. **Skeleton code:** sertakan `templates/bridge-skeleton` (usulan: ya — menurunkan friction adopsi) atau murni metodologi.
+4. ~~**Skeleton code:** sertakan `templates/bridge-skeleton` atau murni metodologi~~ — **SELESAI: disertakan** sejak 1.0.0 (stdlib satu file, tiga adapt point, BYOK); varian multi-akun (`multi_account.py`, satu proses untuk satu pool akun) ditambahkan di 1.1.0.
 5. **PRD ini ikut terbit** di repo atau tetap dokumen internal.
 
 ---
