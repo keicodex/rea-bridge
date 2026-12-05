@@ -8,7 +8,7 @@
 <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"/>
 <img alt="Python: stdlib only" src="https://img.shields.io/badge/python-3.x%20%C2%B7%20stdlib%20only-brightgreen"/>
 <img alt="Agent skills: 6" src="https://img.shields.io/badge/agent%20skills-6-purple"/>
-<img alt="Field datasets: 22 incidents" src="https://img.shields.io/badge/field%20datasets-22%20incidents-orange"/>
+<img alt="Field datasets: 22 incidents" src="https://img.shields.io/badge/field%20datasets-31%20incidents-orange"/>
 </p>
 
 <p>
@@ -214,8 +214,8 @@ fail the endpoint — each lie is caught by a different check.
 
 | Dataset | Contents |
 |---|---|
-| [data/dead-ends.jsonl](data/dead-ends.jsonl) | **16 proven dead ends** — one JSON object per incident: target class, what was tried, what was observed, the date, the verdict. |
-| [data/masking-cases.jsonl](data/masking-cases.jsonl) | **6 verified masking incidents** in the same shape, each with the served-model evidence that exposed it. |
+| [data/dead-ends.jsonl](data/dead-ends.jsonl) | **22 proven dead ends** — one JSON object per incident: target class, what was tried, what was observed, the date, the verdict. |
+| [data/masking-cases.jsonl](data/masking-cases.jsonl) | **9 verified masking incidents** in the same shape, each with the served-model evidence that exposed it. |
 
 One line per incident, so an agent can grep a single record instead of loading the whole
 file into context:
