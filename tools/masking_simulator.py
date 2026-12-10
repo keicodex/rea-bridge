@@ -59,6 +59,8 @@ def generate_content(mode, serving_model, prompt):
                 return _prompt_cache[prompt]
             digest = hashlib.sha256(prompt.encode("utf-8")).hexdigest()[:8]
             content = f"[assistant] answer to: {prompt[:40]} (digest {digest})"
+            if len(_prompt_cache) >= 1024:
+                _prompt_cache.clear()
             _prompt_cache[prompt] = content
             return content
     digest = hashlib.sha256((serving_model + prompt).encode("utf-8")).hexdigest()[:8]
@@ -139,7 +141,14 @@ class Handler(BaseHTTPRequestHandler):
             return
         if not self.check_auth():
             return
-        length = int(self.headers.get("Content-Length") or 0)
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            self.send_error_json(400, "invalid content-length")
+            return
+        if length < 0:
+            self.send_error_json(400, "invalid content-length")
+            return
         raw = self.rfile.read(length) if length else b""
         try:
             req = json.loads(raw.decode("utf-8")) if raw else {}

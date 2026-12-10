@@ -123,9 +123,9 @@ def main():
         record("SKIP", "replay", "needs at least 2 models")
     else:
         prompt = f"Replay probe {uuid.uuid4().hex}. Reply with one short sentence about the weather."
-        contents = []
+        contents = {}
         replay_error = None
-        for model in models[:2]:
+        for model in models:
             status, body = post_chat(args.base_url, args.api_key, chat_payload(model, prompt), args.timeout)
             if status is None:
                 replay_error = f"network error for {model}"
@@ -135,24 +135,38 @@ def main():
                 break
             parsed = parse_json(body)
             try:
-                contents.append(parsed["choices"][0]["message"]["content"])
+                contents[model] = parsed["choices"][0]["message"]["content"]
             except Exception:
                 replay_error = f"malformed response for {model}"
                 break
         if replay_error:
             record("FAIL", "replay", replay_error)
-        elif contents[0] == contents[1]:
-            record("FAIL", "replay", f"byte-identical content across models {models[0]} and {models[1]} (cache replay / masking)")
         else:
-            record("PASS", "replay", f"content differs across {models[0]} and {models[1]}")
+            identical = [
+                f"{a} and {b}"
+                for i, a in enumerate(models)
+                for b in models[i + 1:]
+                if contents[a] == contents[b]
+            ]
+            if identical:
+                record("FAIL", "replay", "byte-identical content across " + "; ".join(identical) + " (cache replay / masking)")
+            else:
+                record("PASS", "replay", "content differs across all " + str(len(models)) + " models")
 
     # (d) fingerprint
     if len(fingerprints) < 2:
         record("SKIP", "fingerprint", "system_fingerprint absent or present for fewer than 2 models")
-    elif len(set(fingerprints.values())) == 1:
-        record("FAIL", "fingerprint", "identical system_fingerprint across models")
     else:
-        record("PASS", "fingerprint", "system_fingerprint differs across models")
+        shared = [
+            f"{a} and {b}"
+            for i, a in enumerate(fingerprints)
+            for b in list(fingerprints)[i + 1:]
+            if fingerprints[a] == fingerprints[b]
+        ]
+        if shared:
+            record("FAIL", "fingerprint", "identical system_fingerprint across " + "; ".join(shared))
+        else:
+            record("PASS", "fingerprint", "system_fingerprint differs across models")
 
     # (e) streaming
     status, body = post_chat(args.base_url, args.api_key, chat_payload(models[0], "Streaming probe. Reply with one short sentence.", stream=True), args.timeout)
