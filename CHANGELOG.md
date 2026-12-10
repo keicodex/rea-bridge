@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `tools/test_tools.py`: a standard-library test suite for the tools. It runs the
+  verifier against all three simulator modes (honest must PASS; masking and
+  slugswap must FAIL on the expected checks) plus unit tests for the URL/model
+  matching and serving-resolution helpers.
+
+### Fixed
+
+- `tools/verify_bridge.py`: the replay and fingerprint checks now compare every
+  pair of probed models. Before, replay only compared the first two models and
+  the fingerprint check only failed when *all* fingerprints were identical, so
+  masking between later models could slip through a 3+ model probe.
+- `tools/masking_simulator.py`: a malformed or negative `Content-Length` now
+  gets a clean 400 instead of crashing the request handler, and the masking
+  replay cache is capped so long training runs cannot grow it without bound.
+
 ## [1.1.0] - 2026-12-05
 
 ### Added

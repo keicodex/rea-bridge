@@ -211,6 +211,13 @@ python3 tools/verify_bridge.py --base-url http://127.0.0.1:18741 --api-key sim-t
 Then switch Terminal 1 to `--mode masking` or `--mode slugswap` and watch the verifier
 fail the endpoint — each lie is caught by a different check.
 
+The tools ship with their own test suite (standard library only) proving the verifier
+passes the honest mode and catches both lying modes:
+
+```bash
+python3 -m unittest discover -s tools -v
+```
+
 ## Datasets: field evidence, not folklore
 
 | Dataset | Contents |
