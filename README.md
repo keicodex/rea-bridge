@@ -212,10 +212,13 @@ Then switch Terminal 1 to `--mode masking` or `--mode slugswap` and watch the ve
 fail the endpoint — each lie is caught by a different check.
 
 The tools ship with their own test suite (standard library only) proving the verifier
-passes the honest mode and catches both lying modes:
+passes the honest mode and catches both lying modes. The starter-kit playground
+mock servers have one too, proving their gates (client headers, login, HMAC
+signature) behave as the missions document:
 
 ```bash
 python3 -m unittest discover -s tools -v
+python3 -m unittest discover -s starter-kit/playground -v
 ```
 
 ## Datasets: field evidence, not folklore

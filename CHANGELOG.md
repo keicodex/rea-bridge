@@ -13,6 +13,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   verifier against all three simulator modes (honest must PASS; masking and
   slugswap must FAIL on the expected checks) plus unit tests for the URL/model
   matching and serving-resolution helpers.
+- `starter-kit/playground/test_playground.py`: a standard-library test suite for
+  the playground mock servers — the lane server's client-header gate, model
+  list, deterministic completions and streaming reassembly, and the web
+  chat's login gate, deterministic replies, and signed-mode HMAC checks
+  (valid, missing, and stale signatures).
 
 ### Fixed
 
