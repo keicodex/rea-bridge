@@ -214,11 +214,14 @@ fail the endpoint — each lie is caught by a different check.
 The tools ship with their own test suite (standard library only) proving the verifier
 passes the honest mode and catches both lying modes. The starter-kit playground
 mock servers have one too, proving their gates (client headers, login, HMAC
-signature) behave as the missions document:
+signature) behave as the missions document, and the reference workbench bridge
+has one proving its Bearer gate, error mapping, re-login retry, request
+signing, and streaming reassembly:
 
 ```bash
 python3 -m unittest discover -s tools -v
 python3 -m unittest discover -s starter-kit/playground -v
+python3 -m unittest discover -s starter-kit/workbench/bridge -v
 ```
 
 ## Datasets: field evidence, not folklore

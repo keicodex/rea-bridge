@@ -19,6 +19,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   chat's login gate, deterministic replies, and signed-mode HMAC checks
   (valid, missing, and stale signatures).
 
+- `starter-kit/workbench/bridge/test_bridge.py`: a standard-library test
+  suite for the reference bridge — `_parse_body` edge cases, the optional
+  Bearer gate, OpenAI-shaped model/chat translation, unknown-model and
+  invalid-JSON errors, streaming SSE reassembly, signed-mode request
+  signing (and wrong-secret 403 pass-through), upstream error status/body
+  mapping, and the single 401 re-login retry.
+
 ### Fixed
 
 - `tools/verify_bridge.py`: the replay and fingerprint checks now compare every
